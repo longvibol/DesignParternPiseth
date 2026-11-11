@@ -1,0 +1,15 @@
+Step 5 Initialization-on-Demand Holder
+
+- elegant lazy Singleton: វាអេមជាងមុន តែវាត្រូវអោយមាន Inner class នៅក្នុងនឹង
+
+
+public final class HolderStoreConfiguration {
+private HolderStoreConfiguration() {
+}
+private static class Holder {
+private static final HolderStoreConfiguration INSTANCE =
+new HolderStoreConfiguration();
+}
+public static HolderStoreConfiguration getInstance() {
+return Holder.INSTANCE;
+}

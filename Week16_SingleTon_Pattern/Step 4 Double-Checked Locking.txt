@@ -1,0 +1,29 @@
+Step 4 Double-Checked Locking:
+
+ដើម្បីដោះស្រាប់បញ្ញា Multi Thread គេអាចប្រើ Double check 
+
+public final class DoubleCheckedStoreConfiguration {
+private static volatile DoubleCheckedStoreConfiguration instance;
+private DoubleCheckedStoreConfiguration() {
+}
+public static DoubleCheckedStoreConfiguration getInstance() {
+DoubleCheckedStoreConfiguration result = instance;
+if (result == null) {
+synchronized (DoubleCheckedStoreConfiguration.class) {
+result = instance;
+if (result == null) {
+result = new DoubleCheckedStoreConfiguration();
+instance = result;
+}
+}
+}
+return result;
+}
+}
+
+-------------- they use keyword : volatile
+
+Why volatile?
+volatile provides the visibility and ordering guarantees needed for correct
+publication of the constructed instance under the Java Memory Model.
+
