@@ -1,0 +1,162 @@
+- Race conditions = multi Thread 
+- singleton = we create only one object that working to entire system
+Ex: configuration that can not change = read only 
+
+Note:
+
+When crate class and we defined the keyword:
+
+- static is the class level 
+- បើអត់មាន static វាជា Object Level 
+
+-------------------------------------
+
+classic Singleton : 
+
+- Control construction of the class.
+- Provide a globally accessible instance
+- Ensure repeated access returns the same instance
+- Handle concurrency correctly when multiple threads access it
+- Define the lifetime and scope of the instance
+
+==> A Singleton is about controlling instance creation and access.
+
+តែវាមិនធានាថាដោះស្រាយ លើការ configuration synchronization, distributed consistency
+or thread safety of mutable fields
+
+---------------------
+
+** Create Singleton step by step: ** 
+
+Step 1: Eager Initialization 
+
+- វាបង្កើត Object មុនពេល call វា​
+
++ Eager # lazy 
+
+- គោលបំណង់មិនចង់អោយគេបង្កើត Object ពី Class នឹងបានចឹងយើងដាក់វាជា Final ( can not extend from this class)
+- ហើយ constructor យើងដាក់វាជា Private ( យើងមិនអាចប្រើប្រាស់ Keyword New បានទេ)
+- getCurrency(): String វា Return the same instance when the class create 
+
+Ex: 
+
+public final class EagerStoreConfiguration {
+private static final EagerStoreConfiguration INSTANCE =
+new EagerStoreConfiguration();
+
+private final String currency;
+private EagerStoreConfiguration() {
+this.currency = "USD";
+}
+
+
+public static EagerStoreConfiguration getInstance() {
+
+return INSTANCE;
+}
+public String getCurrency() {
+return currency;
+}
+}
+
+
+------------------------------------------------------------
+
+- initialized : ពេលដែលយើង Assign តម្លៃ
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

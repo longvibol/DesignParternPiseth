@@ -1,0 +1,25 @@
+Step 3: Synchronized Singleton:
+
+
+public final class SynchronizedStoreConfiguration {
+private static SynchronizedStoreConfiguration instance;
+private SynchronizedStoreConfiguration() {
+}
+public static synchronized SynchronizedStoreConfiguration
+getInstance() {
+if (instance == null) {
+instance = new SynchronizedStoreConfiguration();
+}
+return instance;
+}
+}
+
+----------------------------------------------------------
+
+- យើងដោះស្រាយប្រើប្រាស់ Keyword : synchronized (Only one thread can execute the synchronized static method at a time) អាមួយចូលអាទីពីរ រង់ចាំ
+
+- it will remove : double-checked locking logic ( check null two times)
+
+សម្រាប់ពេលដែលយើងបង្កើតដោយ ប្រើប្រាស់ synchronized វានឹងបង្កើតអោយមាន Class Monitor មានន័យថា វា consume memory សម្រាប់ធ្វើការមើល class នឹងរហូត
+
+

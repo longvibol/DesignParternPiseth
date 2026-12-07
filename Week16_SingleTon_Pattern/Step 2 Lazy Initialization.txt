@@ -1,0 +1,23 @@
+Lazy Initialization:
+
+request ដំបូងគឺវាបង្កើត Object នឹង
+
+- ដំបូងយើងបង្កើត Object មិនមាន New Keyword ទេ បន្ទាប់មកយើង ពិនិត្យមើលវាបើវាមិនទាន់បង្កើត Object 
+យើងធ្វើការបង្កើតវា តែបើ វាមានបង្កើត Object ម្តងហើយ យើងអត់បង្កើតទៀតទេ it return that object out. 
+
+public final class UnsafeLazyStoreConfiguration {
+private static UnsafeLazyStoreConfiguration instance;
+private UnsafeLazyStoreConfiguration() {
+}
+public static UnsafeLazyStoreConfiguration getInstance() {
+if (instance == null) {
+instance = new UnsafeLazyStoreConfiguration();
+}
+return instance;
+}
+}
+
+
+តែពេលមាន Multi Thread it is not safe : ពេលដែល Access ដំណាល់គ្នា
+
+
